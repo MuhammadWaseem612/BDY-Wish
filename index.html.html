@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Samawia Ejaz 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Dancing+Script:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Satisfy&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --rose: #FF6B9D;
+    --deep-rose: #C2185B;
+    --lavender: #E8B4D8;
+    --cream: #FFF8F0;
+    --purple: #9B59B6;
+    --teal: #1ABC9C;
+    --coral: #FF7F7F;
+    --sky: #87CEEB;
+    --mint: #98D8C8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0015;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== LANDING SCREEN ===== */
+  #landing {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #1a0030 0%, #0a0015 70%);
+    z-index: 1000;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  #landing.hide { opacity: 0; transform: scale(1.1); pointer-events: none; }
+
+  .landing-stars {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .star {
+    position: absolute; background: white; border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  .landing-envelope {
+    width: 200px; height: 140px;
+    position: relative; cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(255,105,180,0.6));
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+  }
+
+  .env-body {
+    width: 200px; height: 140px;
+    background: linear-gradient(135deg, #FF6B9D, #C2185B);
+    border-radius: 8px 8px 16px 16px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(194,24,91,0.5);
+  }
+  .env-body::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 0; border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 70px solid #E91E8C;
+    transition: border-top-width 0.5s;
+  }
+  .env-body::after {
+    content: '💌';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -20%);
+    font-size: 40px;
+  }
+  .env-heart {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    font-size: 22px; z-index: 2; animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.3); }
+  }
+
+  .landing-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(24px, 5vw, 42px);
+    color: #FFD700;
+    text-align: center;
+    margin: 30px 20px 10px;
+    text-shadow: 0 0 30px rgba(255,215,0,0.8);
+    line-height: 1.3;
+  }
+  .landing-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 3vw, 18px);
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .open-btn {
+    background: linear-gradient(135deg, #FFD700, #FF6B9D);
+    border: none; border-radius: 50px;
+    padding: 16px 50px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px; color: white;
+    cursor: pointer; letter-spacing: 1px;
+    box-shadow: 0 10px 40px rgba(255,107,157,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: glow-btn 2s ease-in-out infinite;
+  }
+  @keyframes glow-btn {
+    0%,100% { box-shadow: 0 10px 40px rgba(255,107,157,0.5); }
+    50% { box-shadow: 0 10px 60px rgba(255,215,0,0.8), 0 0 80px rgba(255,107,157,0.4); }
+  }
+  .open-btn:hover { transform: scale(1.08); }
+
+  /* ===== MAIN EXPERIENCE ===== */
+  #main { display: none; }
+  #main.show { display: block; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0015 0%, #1a0035 30%, #2d0050 60%, #1a0035 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 40px 20px;
+  }
+
+  .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+  .particle {
+    position: absolute; font-size: var(--sz);
+    animation: rise var(--dur) ease-in infinite;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  @keyframes rise {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-date-badge {
+    background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,107,157,0.15));
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 50px; padding: 8px 24px;
+    font-size: 13px; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeInDown 1s ease 0.5s both;
+  }
+  @keyframes fadeInDown { from { opacity:0; transform:translateY(-30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 10vw, 110px);
+    font-weight: 900; font-style: italic;
+    background: linear-gradient(135deg, #FFD700, #FF6B9D, #E8B4D8, #FFD700);
+    background-size: 300% 300%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite, fadeInUp 1s ease 0.8s both;
+    line-height: 1; text-align: center;
+    filter: drop-shadow(0 0 40px rgba(255,215,0,0.3));
+  }
+  @keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-tagline {
+    font-family: 'Satisfy', cursive;
+    font-size: clamp(20px, 4vw, 36px);
+    color: rgba(232,180,216,0.9);
+    text-align: center; margin: 16px 0 8px;
+    animation: fadeInUp 1s ease 1.1s both;
+    letter-spacing: 2px;
+  }
+
+  .hero-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(24px, 5vw, 48px);
+    color: var(--gold);
+    text-align: center;
+    animation: fadeInUp 1s ease 1.4s both;
+    text-shadow: 0 0 40px rgba(255,215,0,0.6);
+    margin-bottom: 40px;
+  }
+
+  .scroll-hint {
+    color: rgba(255,255,255,0.4); font-size: 13px;
+    letter-spacing: 3px; text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite, fadeIn 1s ease 2.5s both;
+    margin-top: 20px;
+  }
+  @keyframes bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
+
+  /* ===== SECTION WRAPPER ===== */
+  .section { padding: 80px 20px; position: relative; overflow: hidden; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    text-align: center; margin-bottom: 60px;
+    font-style: italic;
+  }
+
+  /* ===== CARDS GRID ===== */
+  .cards-section {
+    background: linear-gradient(180deg, #0a0015, #0d001a, #0a0015);
+    padding: 80px 20px;
+  }
+  .cards-section .section-title { color: var(--gold); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px; max-width: 1400px; margin: 0 auto;
+  }
+
+  .bcard {
+    border-radius: 24px; padding: 40px 32px;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+    animation: cardReveal 0.7s ease both;
+  }
+  @keyframes cardReveal { from { opacity:0; transform:translateY(40px) scale(0.95); } to { opacity:1; transform:translateY(0) scale(1); } }
+  .bcard:hover { transform: translateY(-12px) scale(1.02); }
+  .bcard::before {
+    content: ''; position: absolute; inset: 0;
+    background: inherit; opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  /* Card themes */
+  .card-rose {
+    background: linear-gradient(135deg, #2d0020, #5c0033);
+    border: 1px solid rgba(255,107,157,0.3);
+    box-shadow: 0 20px 60px rgba(194,24,91,0.3);
+  }
+  .card-rose:hover { box-shadow: 0 30px 80px rgba(194,24,91,0.5); }
+
+  .card-gold {
+    background: linear-gradient(135deg, #1a1200, #332500);
+    border: 1px solid rgba(255,215,0,0.3);
+    box-shadow: 0 20px 60px rgba(255,165,0,0.2);
+  }
+  .card-gold:hover { box-shadow: 0 30px 80px rgba(255,215,0,0.4); }
+
+  .card-purple {
+    background: linear-gradient(135deg, #1a0030, #350060);
+    border: 1px solid rgba(155,89,182,0.4);
+    box-shadow: 0 20px 60px rgba(155,89,182,0.3);
+  }
+  .card-purple:hover { box-shadow: 0 30px 80px rgba(155,89,182,0.5); }
+
+  .card-teal {
+    background: linear-gradient(135deg, #001a15, #003328);
+    border: 1px solid rgba(26,188,156,0.3);
+    box-shadow: 0 20px 60px rgba(26,188,156,0.2);
+  }
+  .card-teal:hover { box-shadow: 0 30px 80px rgba(26,188,156,0.4); }
+
+  .card-sky {
+    background: linear-gradient(135deg, #001020, #001835);
+    border: 1px solid rgba(135,206,235,0.3);
+    box-shadow: 0 20px 60px rgba(135,206,235,0.2);
+  }
+  .card-sky:hover { box-shadow: 0 30px 80px rgba(135,206,235,0.4); }
+
+  .card-coral {
+    background: linear-gradient(135deg, #1a0808, #330f0f);
+    border: 1px solid rgba(255,127,127,0.3);
+    box-shadow: 0 20px 60px rgba(255,127,127,0.2);
+  }
+  .card-coral:hover { box-shadow: 0 30px 80px rgba(255,127,127,0.4); }
+
+  .card-mint {
+    background: linear-gradient(135deg, #001510, #002a1a);
+    border: 1px solid rgba(152,216,200,0.3);
+    box-shadow: 0 20px 60px rgba(152,216,200,0.2);
+  }
+  .card-mint:hover { box-shadow: 0 30px 80px rgba(152,216,200,0.4); }
+
+  .card-lavender {
+    background: linear-gradient(135deg, #150020, #280035);
+    border: 1px solid rgba(232,180,216,0.3);
+    box-shadow: 0 20px 60px rgba(232,180,216,0.2);
+  }
+  .card-lavender:hover { box-shadow: 0 30px 80px rgba(232,180,216,0.4); }
+
+  .card-sunset {
+    background: linear-gradient(135deg, #1a0500, #300d00);
+    border: 1px solid rgba(255,140,0,0.3);
+    box-shadow: 0 20px 60px rgba(255,100,0,0.2);
+  }
+  .card-sunset:hover { box-shadow: 0 30px 80px rgba(255,140,0,0.4); }
+
+  .card-ruby {
+    background: linear-gradient(135deg, #1a0000, #350010);
+    border: 1px solid rgba(220,20,60,0.3);
+    box-shadow: 0 20px 60px rgba(220,20,60,0.2);
+  }
+  .card-ruby:hover { box-shadow: 0 30px 80px rgba(220,20,60,0.4); }
+
+  .card-emoji {
+    font-size: 48px; display: block; margin-bottom: 16px;
+    animation: spin-slow 8s linear infinite;
+  }
+  @keyframes spin-slow { 0%,100% { transform:rotate(-5deg) scale(1); } 50% { transform:rotate(5deg) scale(1.1); } }
+
+  .card-number {
+    position: absolute; top: 16px; right: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 60px; font-weight: 900; font-style: italic;
+    opacity: 0.06; line-height: 1;
+  }
+
+  .card-tag {
+    display: inline-block; padding: 4px 14px;
+    border-radius: 20px; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 16px; font-family: 'Cormorant Garamond', serif;
+  }
+
+  .card-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700; font-style: italic;
+    margin-bottom: 16px; line-height: 1.3;
+  }
+
+  .card-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 2vw, 17px);
+    line-height: 1.9; opacity: 0.85;
+    font-weight: 300;
+  }
+
+  .card-divider {
+    height: 1px; margin: 20px 0;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0.2;
+  }
+
+  .card-signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px; text-align: right;
+    margin-top: 16px; opacity: 0.7;
+  }
+
+  /* Colors per theme */
+  .card-rose .card-heading, .card-rose .card-emoji { color: #FF6B9D; }
+  .card-rose .card-text { color: #ffd0e0; }
+  .card-rose .card-tag { background: rgba(255,107,157,0.15); color: #FF6B9D; }
+  .card-rose .card-number { color: #FF6B9D; }
+  .card-rose .card-signature { color: #FF6B9D; }
+  .card-rose .card-divider { color: #FF6B9D; }
+
+  .card-gold .card-heading, .card-gold .card-emoji { color: #FFD700; }
+  .card-gold .card-text { color: #fff3b0; }
+  .card-gold .card-tag { background: rgba(255,215,0,0.1); color: #FFD700; }
+  .card-gold .card-number { color: #FFD700; }
+  .card-gold .card-signature { color: #FFD700; }
+  .card-gold .card-divider { color: #FFD700; }
+
+  .card-purple .card-heading, .card-purple .card-emoji { color: #CE93D8; }
+  .card-purple .card-text { color: #e8d5f0; }
+  .card-purple .card-tag { background: rgba(155,89,182,0.15); color: #CE93D8; }
+  .card-purple .card-number { color: #CE93D8; }
+  .card-purple .card-signature { color: #CE93D8; }
+  .card-purple .card-divider { color: #CE93D8; }
+
+  .card-teal .card-heading, .card-teal .card-emoji { color: #1ABC9C; }
+  .card-teal .card-text { color: #b2dfdb; }
+  .card-teal .card-tag { background: rgba(26,188,156,0.1); color: #1ABC9C; }
+  .card-teal .card-number { color: #1ABC9C; }
+  .card-teal .card-signature { color: #1ABC9C; }
+  .card-teal .card-divider { color: #1ABC9C; }
+
+  .card-sky .card-heading, .card-sky .card-emoji { color: #87CEEB; }
+  .card-sky .card-text { color: #c8e6f8; }
+  .card-sky .card-tag { background: rgba(135,206,235,0.1); color: #87CEEB; }
+  .card-sky .card-number { color: #87CEEB; }
+  .card-sky .card-signature { color: #87CEEB; }
+  .card-sky .card-divider { color: #87CEEB; }
+
+  .card-coral .card-heading, .card-coral .card-emoji { color: #FF8A80; }
+  .card-coral .card-text { color: #ffd5d5; }
+  .card-coral .card-tag { background: rgba(255,127,127,0.1); color: #FF8A80; }
+  .card-coral .card-number { color: #FF8A80; }
+  .card-coral .card-signature { color: #FF8A80; }
+  .card-coral .card-divider { color: #FF8A80; }
+
+  .card-mint .card-heading, .card-mint .card-emoji { color: #80CBC4; }
+  .card-mint .card-text { color: #c8f0ec; }
+  .card-mint .card-tag { background: rgba(152,216,200,0.1); color: #80CBC4; }
+  .card-mint .card-number { color: #80CBC4; }
+  .card-mint .card-signature { color: #80CBC4; }
+  .card-mint .card-divider { color: #80CBC4; }
+
+  .card-lavender .card-heading, .card-lavender .card-emoji { color: #E8B4D8; }
+  .card-lavender .card-text { color: #f3d9ee; }
+  .card-lavender .card-tag { background: rgba(232,180,216,0.1); color: #E8B4D8; }
+  .card-lavender .card-number { color: #E8B4D8; }
+  .card-lavender .card-signature { color: #E8B4D8; }
+  .card-lavender .card-divider { color: #E8B4D8; }
+
+  .card-sunset .card-heading, .card-sunset .card-emoji { color: #FFB74D; }
+  .card-sunset .card-text { color: #ffe0b2; }
+  .card-sunset .card-tag { background: rgba(255,140,0,0.1); color: #FFB74D; }
+  .card-sunset .card-number { color: #FFB74D; }
+  .card-sunset .card-signature { color: #FFB74D; }
+  .card-sunset .card-divider { color: #FFB74D; }
+
+  .card-ruby .card-heading, .card-ruby .card-emoji { color: #EF9A9A; }
+  .card-ruby .card-text { color: #ffc8c8; }
+  .card-ruby .card-tag { background: rgba(220,20,60,0.1); color: #EF9A9A; }
+  .card-ruby .card-number { color: #EF9A9A; }
+  .card-ruby .card-signature { color: #EF9A9A; }
+  .card-ruby .card-divider { color: #EF9A9A; }
+
+  /* ===== MUSIC PLAYER ===== */
+  .music-section {
+    background: linear-gradient(135deg, #0d001f, #1a0030, #0d001f);
+    padding: 80px 20px; text-align: center;
+  }
+  .music-player {
+    max-width: 480px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(155,89,182,0.1));
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 30px; padding: 48px 40px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 30px 80px rgba(155,89,182,0.3);
+  }
+  .music-art {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, #FF6B9D, #C2185B, #9B59B6);
+    border-radius: 50%; margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 0 40px rgba(255,107,157,0.5);
+    animation: spin-disc 4s linear infinite paused;
+  }
+  .music-art.playing { animation-play-state: running; }
+  @keyframes spin-disc { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+
+  .music-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: white; font-style: italic;
+    margin-bottom: 6px;
+  }
+  .music-sub { color: rgba(255,255,255,0.5); font-size: 14px; letter-spacing: 2px; }
+
+  .music-progress {
+    margin: 24px 0;
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; overflow: hidden; cursor: pointer;
+  }
+  .music-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #FF6B9D, #FFD700);
+    border-radius: 2px;
+    transition: width 0.5s linear;
+  }
+
+  .music-controls { display: flex; align-items: center; justify-content: center; gap: 20px; }
+  .music-btn {
+    width: 50px; height: 50px; border-radius: 50%;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: transform 0.2s;
+  }
+  .music-btn:hover { transform: scale(1.15); }
+  .music-btn.play-btn {
+    width: 70px; height: 70px;
+    background: linear-gradient(135deg, #FF6B9D, #C2185B);
+    color: white; font-size: 24px;
+    box-shadow: 0 10px 30px rgba(194,24,91,0.4);
+  }
+  .music-btn.side-btn { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+
+  /* ===== FINAL SECTION ===== */
+  .final-section {
+    min-height: 60vh;
+    background: radial-gradient(ellipse at center, #1a0030 0%, #0a0015 70%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 80px 20px;
+    position: relative;
+  }
+  .final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 90px);
+    font-weight: 900; font-style: italic;
+    background: linear-gradient(135deg, #FFD700, #FF6B9D, #E8B4D8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1; margin-bottom: 20px;
+  }
+  .final-subtitle {
+    font-family: 'Satisfy', cursive;
+    font-size: clamp(18px, 4vw, 32px);
+    color: rgba(232,180,216,0.8);
+    margin-bottom: 40px;
+  }
+  .heart-row { font-size: 32px; letter-spacing: 8px; animation: pulse 1.5s ease-in-out infinite; }
+
+  /* ===== CONFETTI BURST ===== */
+  .confetti-piece {
+    position: fixed; pointer-events: none;
+    width: 10px; height: 10px; border-radius: 2px;
+    animation: confetti-fall 3s ease-in forwards;
+    z-index: 9999;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .bcard { padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING ===== -->
+<div id="landing">
+  <div class="landing-stars" id="starsContainer"></div>
+
+  <div class="landing-envelope" onclick="openExperience()">
+    <div class="env-body">
+      <div class="env-heart">💝</div>
+    </div>
+  </div>
+
+  <div class="landing-title">Aapke Liye Ek Khaas Tohfa<br>Hai Yahan...</div>
+  <div class="landing-sub">Khol Kar Dekho ✨</div>
+  <button class="open-btn" onclick="openExperience()">💖 Open Your Birthday Surprise</button>
+</div>
+
+<!-- ===== MAIN EXPERIENCE ===== -->
+<div id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-date-badge">✨ 15 May 2026 ✨</div>
+    <h1 class="hero-name">Samawia Ejaz</h1>
+    <div class="hero-tagline">Zindagi Ki Nai Subah Mubarak Ho</div>
+    <div class="hero-date">🎂 Happy Birthday 🎂</div>
+    <div class="scroll-hint">↓ Scroll to explore your wishes ↓</div>
+  </section>
+
+  <!-- MUSIC PLAYER -->
+  <section class="music-section">
+    <h2 class="section-title" style="color: var(--lavender); font-family: 'Playfair Display', serif; font-style: italic;">🎵 Birthday Melody</h2>
+    <div class="music-player">
+      <div class="music-art" id="musicArt">🎵</div>
+      <div class="music-title">Birthday Anthem for Samawia</div>
+      <div class="music-sub">A SONG OF LOVE & PRAYERS</div>
+      <div class="music-progress" onclick="seekMusic(event)">
+        <div class="music-bar" id="musicBar"></div>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn side-btn" onclick="prevTrack()">⏮</button>
+        <button class="music-btn play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+        <button class="music-btn side-btn" onclick="nextTrack()">⏭</button>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.3); font-size:12px; margin-top:20px; letter-spacing:2px;">🎶 TAP PLAY TO HEAR A SPECIAL TUNE 🎶</p>
+  </section>
+
+  <!-- CARDS -->
+  <section class="cards-section">
+    <h2 class="section-title">💌 Dil Se Dua aur Pyar — 32 Khaas Wishes</h2>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final-section">
+    <div id="finalParticles" class="hero-particles"></div>
+    <div class="final-title">Happy Birthday<br>Samawia!</div>
+    <div class="final-subtitle">Tum hamesha khush raho, yeh dua hai apni</div>
+    <div class="heart-row">💖 💝 💗 💓 💕</div>
+    <br><br>
+    <p style="font-family:'Satisfy',cursive; color:rgba(255,215,0,0.6); font-size:20px;">— With all my love, your Sister 🌸</p>
+    <br>
+    <button onclick="launchConfetti()" style="
+      background: linear-gradient(135deg,#FFD700,#FF6B9D);
+      border:none; border-radius:50px; padding:16px 40px;
+      font-family:'Dancing Script',cursive; font-size:22px;
+      color:white; cursor:pointer;
+      box-shadow:0 10px 40px rgba(255,107,157,0.4);
+      transition: transform 0.3s;
+    " onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+      🎉 Celebrate with Confetti!
+    </button>
+  </section>
+
+</div>
+
+<script>
+// ===== STARS =====
+const starsContainer = document.getElementById('starsContainer');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;--dur:${Math.random()*3+2}s;animation-delay:${Math.random()*4}s`;
+  starsContainer.appendChild(s);
+}
+
+// ===== OPEN EXPERIENCE =====
+function openExperience(){
+  document.getElementById('landing').classList.add('hide');
+  setTimeout(()=>{
+    document.getElementById('main').classList.add('show');
+    launchConfetti();
+    createParticles('particles');
+    createParticles('finalParticles');
+    renderCards();
+  },600);
+}
+
+// ===== PARTICLES =====
+function createParticles(id){
+  const c=document.getElementById(id);
+  if(!c) return;
+  const emojis=['🌸','✨','💫','⭐','🌟','💝','🎀','🌺','🦋','💐','🎊','🎉','🌷','💎','🔮'];
+  for(let i=0;i<25;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.cssText=`left:${Math.random()*100}%;--sz:${Math.random()*20+14}px;--dur:${Math.random()*8+6}s;--delay:${Math.random()*6}s`;
+    c.appendChild(p);
+  }
+}
+
+// ===== CARDS DATA =====
+const cards = [
+  {theme:'rose',emoji:'🌹',tag:'Dil Ki Baat',num:'01',
+   heading:'Zindagi Ki Tamam Khushiyan Tumhara Istaqbal Karen',
+   text:'Pyari Samawia, aaj jab tum ek aur saal bade hue ho, toh dil se dua hai ke Allah Taala tumhari har khwahish puri kare. Tumhari muskurahat se sirf ghar nahi roshan hota, saari duniya chamak uthti hai. Tum jo bhi sapne dekha karo, woh sab haqqeeqat ban jayen — yeh meri dua hai aur hamesha rahegi.',
+   sig:'Tumhari Pyari Behan 💕'},
+
+  {theme:'gold',emoji:'⭐',tag:'Dua',num:'02',
+   heading:'Allah Har Qadam Pe Tumhara Haath Thame Rahe',
+   text:'Har subah jab tum uthti ho toh Allah ke liye shukar ada karo kyun ke usne tumhe ek aur pyara din diya hai. Tum apni zindagi mein jo bhi mushkil dekhte ho, Allah ki rehmat hamesha tumhare saath hai. Tumhari umra mubarak ho Samawia — aur yeh saal pichle saare saalon se zyada khoobsurat ho.',
+   sig:'Meri Prayers Are With You 🌟'},
+
+  {theme:'purple',emoji:'🦋',tag:'Khwab',num:'03',
+   heading:'Tumhare Sapne Aasmaanon Ko Chhoone Ka Haq Rakhte Hain',
+   text:'Samawia, tumhare andar ek aisi khamoshi hai jis mein toofan ki taaqat chupi hai. Jo sapne tumne aankhon mein sajaye hain, woh sirf sapne nahi balke kal ki haqqeeqat hain. Kabhi mat ghabhrao, kyun ke jo insaan apni mehnat se nahi jhukta, duniya akhir jhuk jaati hai uske saamne. Tumhari kami hai iss ghar mein aur tumhari hassi hai iss ghar ki jaan.',
+   sig:'Behan Ki Dua 🦋'},
+
+  {theme:'teal',emoji:'💎',tag:'Taareef',num:'04',
+   heading:'Tum Iss Duniya Ki Sab Se Pyari Insan Ho',
+   text:'Kuch log aaye hote hain duniya mein sirf barakhen bante hue. Tum bhi unhi mein se ek ho Samawia. Tumhara har waqt sab ke liye sochna, dusron ka dard mehsoos karna — yeh sirf khaas logon ka kaam hota hai. Mujhe fakhr hai ke tum meri behan ho. Allah tumhari yeh khoobiyan hamesha qayam rakhe aur tumhe bahut khush rakhe.',
+   sig:'Tum Anmol Ho 💎'},
+
+  {theme:'sky',emoji:'🌊',tag:'Sukoon',num:'05',
+   heading:'Tumhari Rooh Ko Hamesha Sukoon Milta Rahe',
+   text:'Zindagi kabhi kabhi bohot bhari lagti hai, bojh zyada hota hai, raastey mushkil ho jaate hain. Meri dua hai ke tumhare dil ko hamesha woh sukoon mile jo andar se aata hai — Allah ki yaad se, apnon ke pyar se, aur apni khud ki kamzoriyon ko taaqat mein badalne ki himmat se. Tumhari khushi meri khushi hai Samawia.',
+   sig:'Dil Se 🌊'},
+
+  {theme:'coral',emoji:'🌺',tag:'Zindagi',num:'06',
+   heading:'Zindagi Tumhare Liye Guldasta Banke Aaye',
+   text:'Aaj ka yeh din bas ek din nahi — yeh tumhari zindagi ka ek khaas moqa hai. Iss moqay pe main chahti hoon ke tum jaan lo ke tum kitni zyada important ho. Har woh insaan jinhe tumse mohabbat hai, woh aaj dil se dua mang rahe hain ke tumhari zindagi phoolon se bhari rahe, khushiyan kabhi khatam na hon, aur Allah tumhara hamesha nigahban rahe.',
+   sig:'Birthday Mubarak 🌺'},
+
+  {theme:'lavender',emoji:'🌸',tag:'Rishtey',num:'07',
+   heading:'Behan Ka Rishta — Duniya Ka Sab Se Pyara Bandhan',
+   text:'Behan hona ek aisi nemat hai jo Allah ne khaas taur pe ata ki hai. Tum mere liye sirf behan nahi ho — tum meri sabse khaas saheli, meri razdaar, meri taaqat ho. Jab bhi mujhe koi mushkil aati hai, teri yaad aati hai. Samawia, tum mere ghar ki raunak ho. Janam din mubarak ho meri pyari behan, Allah tumhe khush rakhein aameen.',
+   sig:'Teri Behan 🌸'},
+
+  {theme:'mint',emoji:'🍃',tag:'Sehat',num:'08',
+   heading:'Sehat aur Aafiyat Tumhare Saath Saath Rahe',
+   text:'Dua hai ke Allah tumhe hamesha sehat mand rakhe. Nazar na lage tumhe kisi ki bhi — tumhara chehra hamesha khilta rahe, tumhara dil hamesha roshan rahe. Iss umra mein jo bhi tum karo, woh mubarak ho. Aur yaad rakho, apna khayal rakho — khud ko khush rakhna bhi ek ibadat hai.',
+   sig:'Allah Hifazat Kare 🍃'},
+
+  {theme:'sunset',emoji:'🌅',tag:'Khushiyan',num:'09',
+   heading:'Har Subah Ek Nai Umeed Le Ke Aaye Tumhare Liye',
+   text:'Jaise suraj roz uthta hai ek nai raunak le ke, waise hi tumhari zindagi ka har naya din ek nai khushi le ke aaye. Iss saal jo bhi mushkilaat hon, woh jaldi guzar jayen. Jo bhi khwab dekho, woh pori ho jayen. Allah tumhare haseeb-kitaab mein khushiyan hi khushiyan likhe — aameen yaa Rabb.',
+   sig:'Sunrise of New Hopes 🌅'},
+
+  {theme:'ruby',emoji:'❤️',tag:'Mohabbat',num:'10',
+   heading:'Mohabbat Ka Ek Khaas Tohfa — Dil Se Dua',
+   text:'Kuch rishte alfaz se nahi, ehsaas se nibhaye jaate hain. Tumse jo mohabbat hai woh bayaan nahi ho sakti. Bas yeh jaan lo ke duniya ki koi bhi mushkil ho, main hamesha tumhare saath hoon. Teri behan hoon, tera saaya hoon, teri dua mein hoon hamesha. Janam din mubarak ho meri jaan, tum hamesha khush raho.',
+   sig:'Dil Ki Gehraiyon Se ❤️'},
+
+  {theme:'rose',emoji:'🎀',tag:'Tasbeeh',num:'11',
+   heading:'Aaj Ke Din Allah Se Dua Maangi Tumhare Liye',
+   text:'Ya Allah, meri pyari behan Samawia ko iss naye saal mein khushiyan ata farma. Uski mushkilein door kar, uske sapne puri kar, uski sehat aur aafiyat mein barkat de. Uski zindagi mein jo bhi aaye, woh teri rehmat ka zariya bane. Uski aankhon mein khushi ke aansoo ayen aur dil mein hamesha sukoon rahe. Aameen, Aameen, Aameen.',
+   sig:'Dua Qabool Ho 🤲'},
+
+  {theme:'gold',emoji:'👑',tag:'Qaabiliyat',num:'12',
+   heading:'Tum Har Kaam Mein Maahir Ho — Yeh Tumhari Khaassiyat Hai',
+   text:'Samawia, jo mehnat tum karte ho, jo lagn se tum kaam karte ho — woh har kisi ke bas ki baat nahi. Apni qaabiliyat pe kabhi shak mat karna. Duniya mein woh log kaamyab hote hain jo girte hain, uthte hain, aur phir bhi chalte jaate hain. Tum isi qisam ke insaan ho — strong, beautiful, capable. Iss saal tumhara ek naya chapter shuru ho raha hai.',
+   sig:'Tumhari Biggest Fan 👑'},
+
+  {theme:'purple',emoji:'🔮',tag:'Kal',num:'13',
+   heading:'Kal Tumhara Hai — Bharpoor Umeedein Hain',
+   text:'Duniya badal rahi hai har din, aur tum bhi apni zindagi ke naye safar par ho. Jo kal tha woh seekh ke aagey badho, jo aaj hai usse khul ke jiyo, aur jo kal aane wala hai uske liye apne sapne poore karo. Allah ne tumhe yeh zindagi di hai — iske har lamhe ko qadar karo, har khushi ko mehsoos karo.',
+   sig:'Kal Tumhara Hai 🔮'},
+
+  {theme:'teal',emoji:'🌊',tag:'Himmat',num:'14',
+   heading:'Toofan Se Laro, Roshan Hoke Ubharo',
+   text:'Zindagi mein mushkilat aati hain sab ke saath, par har mushkil ke baad ek roshan subah hoti hai. Tumhare andar jo dum hai woh dekha maine — tum girte nahi, tum darte nahi. Jab bhi andhera lagey, yaad karo ke duniya mein aik insaan hamesha tumhare liye dua karta hai. Woh main hoon — tumhari behan — hamesha, har hal mein.',
+   sig:'Himmat Rakhna 🌊'},
+
+  {theme:'sky',emoji:'🕊️',tag:'Aman',num:'15',
+   heading:'Amn aur Sukoon Tumhara Haq Hai',
+   text:'Iss zamaane mein jab fikren zyada hoti hain aur sukoon kum, dua hai ke Allah tumhe woh dil-o-dimag ata kare jo har cheez mein amn dhundh le. Khud se mohabbat karo Samawia, apna khayal kho, apni khushi ko pehli jagah do. Tumhari khushi hi meri khushi hai, tumhara sukoon hi mera sukoon.',
+   sig:'Aman Ka Paigham 🕊️'},
+
+  {theme:'coral',emoji:'🎉',tag:'Jashn',num:'16',
+   heading:'Aaj Ka Din Sirf Tumhara Hai — Celebrate Karo!',
+   text:'Yaar, ek kaam karo — aaj sirf apni khushi ke baare mein socho. Cake khao, hanso, nacho, zindagi enjoy karo! Tum deserve karte ho har woh khushi jo aaj dil mang raha hai. Kabhi kabhi zindagi mein khud ke liye jeena bhi zaroori hota hai. Aaj ka din tumhara hai Samawia — khul ke celebrate karo!',
+   sig:'Party Time! 🎉'},
+
+  {theme:'lavender',emoji:'💜',tag:'Mohabbat',num:'17',
+   heading:'Pyaar Ka Rishta Kabhi Mita Nahi Kar Sakta Waqt',
+   text:'Kitne bhi saal guzar jayen, rishte wahi rehte hain jo sachche hote hain. Tumse jo mohabbat hai woh alfaz mein nahi samaati. Bas itna jaano ke tum jahan bhi ho, jo bhi karo, ek rishta hamesha tumhare saath hai — behan ka rishta — jo kisi bhi taklif mein nahi tutega. Janam din mubarak ho meri pyari Samawia.',
+   sig:'Behan Ka Dil 💜'},
+
+  {theme:'mint',emoji:'🌿',tag:'Barkat',num:'18',
+   heading:'Har Naimat Mein Aur Barkat Aaye Tumhari Zindagi Mein',
+   text:'Jo rizq Allah ne tumhe diya hai, uss mein barkat ho. Jo sehat di hai, woh qayam rahe. Jo ghar diya hai, woh hamesha khushiyon se bhara rahe. Jo rishtey diye hain, woh hamesha majboot rahen. Meri dua hai ke Allah tumhe doobara doobara niyamat ata kare aur tumhara shukriya ada karte rehna mushkil ho jaaye kyun ke naimatein ginne se khatam hi na hon.',
+   sig:'Barkatein Ho 🌿'},
+
+  {theme:'sunset',emoji:'🌻',tag:'Taaqat',num:'19',
+   heading:'Tum Suraj Ki Tarah Ho — Jo Doob Ke Bhi Wapas Aata Hai',
+   text:'Suraj roz doobta hai, andhera aata hai — par woh phir uthta hai, roshan hota hai, duniya ko naya din deta hai. Tum bhi aise hi ho. Koi cheez tumhe rokne wali nahi. Jo bhi toot jaye, tum jodti ho. Jo bhi bikhar jaaye, tum sameti leti ho. Iss dum par, iss hoslay par — tum hamesha naaz karo.',
+   sig:'Suraj Ki Raunak 🌻'},
+
+  {theme:'ruby',emoji:'🌹',tag:'Dil Ka Tohfa',num:'20',
+   heading:'Mere Dil Ki Gehraiyon Se — Ek Baat',
+   text:'Samawia, main chahti hoon ke tum jaano ke tumhari wajoodat mere liye kitni zyada qeemti hai. Ghar mein tumhara hona, tumhara hansi mazaaq, tumhara saath — yeh sab mere liye zindagi ki sabse badi naimat hain. Tum sirf meri behan nahi, tum meri sawaat ho, meri zubaan ho, meri khushi ho. Allah tumhe salamat rakhein, aameen.',
+   sig:'Tumhari Qadardaan 🌹'},
+
+  {theme:'rose',emoji:'🎂',tag:'Birthday Cake',num:'21',
+   heading:'Cake Ki Tarah Meetha Rahe Tera Saal Aane Wala',
+   text:'Birthday cake sirf meethi nahi hoti — woh pyar ki misaal hoti hai. Jitni mithasi uss cake mein hoti hai, utni hi mithasi tumhari zindagi mein bhi ho. Iss saal ka har din tumhare liye ek nawala ho meetha, ek surprise ho khaas, ek dua ho qabool. Birthday mubarak ho Samawia — kaho "Happy Birthday to me!" 🎂',
+   sig:'Cake Wali Wishes 🎂'},
+
+  {theme:'gold',emoji:'✨',tag:'Roshni',num:'22',
+   heading:'Tum Raunak Ho Iss Ghar Ki — Hamesha Chamakti Raho',
+   text:'Kuch ghar sirf eentoon aur cement se nahi bante — woh bante hain unhe andar rehne walon ki mohabbat se, unki hanssi se, unki awaz se. Tum iss ghar ki ronak ho Samawia. Jab tum khush hoti ho toh lagta hai ke sab kuch theek hai. Bas aise hi chamakti raho, jiski raunak se sab roshan hon.',
+   sig:'Ghar Ki Jaan ✨'},
+
+  {theme:'purple',emoji:'🌙',tag:'Raat Ki Dua',num:'23',
+   heading:'Raat Ko Bhi Teri Yaad Mein Dua Hoti Hai',
+   text:'Raat gai, subah aai — par teri yaad na kabhi gai. Sone se pehle ek dua hamesha hoti hai — Allah meri behan ko khush rakhna, uski fikron ko kam karna, uske kal ko behtar banana. Yeh chhoti si dua tere liye har raat jannat ke darvazey tak pahunche — aameen.',
+   sig:'Raat Ki Dua 🌙'},
+
+  {theme:'teal',emoji:'🌱',tag:'Naya Saal',num:'24',
+   heading:'Nai Umang, Nai Raunak, Naya Safar — Mubarak Ho!',
+   text:'Ek saal aur guzar gaya, ek naya saal aa gaya. Iss naye saal mein kuch naya karo — ek nai skill sikho, ek nai jagah jao, ek naya sapna dekho aur usski taraf pehla qadam uthao. Tum capable ho her us cheez ke liye jo tum chahti ho. Iss saal ko tumhara best year banao!',
+   sig:'Naye Saal Ki Raunak 🌱'},
+
+  {theme:'sky',emoji:'🦅',tag:'Azaadi',num:'25',
+   heading:'Parindo Ki Tarah Aazaad Urte Raho Hamesha',
+   text:'Parindey azaad hote hain kyun ke unhe parwah nahi kisi aur ki nazar ki — woh bas urte hain. Tum bhi aise hi jio. Logon ke kehne se mat daro, dusron ki expectations se mat ghabrao. Jo tum ho, jo tumhara dil keh raha hai — wahi karo. Azaad raho, khud raho, khush raho.',
+   sig:'Azaad Parinda 🦅'},
+
+  {theme:'coral',emoji:'🎈',tag:'Jashn e Eid',num:'26',
+   heading:'Birthday Eid Se Kum Nahi — Manao Khuljee Se!',
+   text:'Kuch din aisi naimat hoti hain ke insaan ko lagna chahiye ke yeh din sirf mera hai. Aaj woh din hai. Birthday sirf ek celebration nahi hai — yeh tumhari zindagi ka shukriya ada karne ka din hai. Allah ka shukriya, apno ka shukriya, aur apne aap ka bhi shukriya ke tum aaj yahan ho, behad khaas ho.',
+   sig:'Mubarak Ho! 🎈'},
+
+  {theme:'lavender',emoji:'💐',tag:'Gulab',num:'27',
+   heading:'Tumhari Tarah Mehkta Rahe Yeh Jahan Hamesha',
+   text:'Phool apni khushbu se duniya ko khushgawar banata hai, bina kisi shart ke. Tum bhi aise hi ho Samawia — tumhara hona hi logon ke liye khushi hai. Tumhari aawaz, tumhara hansi, tumhara wujood — sab kuch meethha hai. Dua hai ke yeh meethhas hamesha badhti rahe aur tumhara jahan hamesha phoolon se mehkta rahe.',
+   sig:'Gulab Ki Khushbu 💐'},
+
+  {theme:'mint',emoji:'🏡',tag:'Ghar',num:'28',
+   heading:'Ghar Ghar Nahi Lagta Jab Tumhara Saaya Na Ho',
+   text:'Samawia, tum nahi hoti toh ghar sirf ek jagah hoti — tum hoti ho toh ghar ban jaata hai. Tumhara saath rehna, tumse baat karna, tumse ladhna, phir maan jaana — yeh sab meri zindagi ke pyare hisse hain. Janam din mubarak ho — aur promise karo ke hamesha itni hi khaas aur pyari rehogi!',
+   sig:'Ghar Ki Raunak 🏡'},
+
+  {theme:'sunset',emoji:'🌈',tag:'Rang',num:'29',
+   heading:'Tumhari Zindagi Saat Rangon Se Bhi Zyada Rangin Ho',
+   text:'Barishon ke baad jo rainbow aata hai woh sirf sky mein nahi — woh hamare dil mein bhi aata hai. Har mushkil ke baad ek rainbow hoti hai — ek khushi, ek umeed, ek nai subah. Dua hai ke tumhari zindagi mein hamesha rainbow rahe, baarish gujar jaaye jaldi aur raunak zyada rahe.',
+   sig:'Rangeen Zindagi 🌈'},
+
+  {theme:'ruby',emoji:'💫',tag:'Star',num:'30',
+   heading:'Tum Iss Duniya Ka Ek Khaas Sitara Ho',
+   text:'Raat ke aasmaano mein laakho sitarey hote hain, par kuch hote hain jo zyada chamakते hain — woh khaas hote hain. Tum aise hi ho Samawia. Tum kisi bhi bheed mein allag nazar aati ho, tum kisi bhi mahfil mein yaadgaar rehti ho. Iss saal tumhari yeh chamak aur bhi zyada ho — tum aur bhi khaas ho jaao.',
+   sig:'Special Star 💫'},
+
+  {theme:'rose',emoji:'🙏',tag:'Shukr',num:'31',
+   heading:'Allah Ka Shukriya Ke Tum Jaisi Behan Di',
+   text:'Zindagi mein bahut kuch maangti hoon Allah se par ek cheez ke liye shukriya zyada aata hai — ke usne tumhe meri behan banaya. Tum meri taaqat ho, meri himmat ho, meri dua ka ek hissa ho. Iss behan ke rishte ko main hamesha izza dunga. Janam din mubarak ho Samawia — Allah tumhe abaad rakhein.',
+   sig:'Shukrguzaar Hoon 🙏'},
+
+  {theme:'gold',emoji:'🎊',tag:'Maafi',num:'32',
+   heading:'Agar Kabhi Dil Dukhaya Ho — Dil Se Maafi Chahti Hoon',
+   text:'Behan ka rishta itna sachcha hota hai ke uss mein kabhi kabhi ghussa bhi aata hai, kabhi kabhi zubaan se kuch aisa nikal jaata hai jo dil mein nahi hota. Agar kabhi aisa hua ho ke meri wajah se dil dukha ho, toh aaj dil se maafi maangti hoon. Tumse pyar hai, hamesha tha, hamesha rahega — yeh sachchi baat hai.',
+   sig:'Dil Se Maafi 🎊'}
+];
+
+const themes = ['rose','gold','purple','teal','sky','coral','lavender','mint','sunset','ruby'];
+
+function renderCards(){
+  const grid = document.getElementById('cardsGrid');
+  cards.forEach((card, i) => {
+    const el = document.createElement('div');
+    el.className = `bcard card-${card.theme}`;
+    el.style.animationDelay = (i * 0.07) + 's';
+    el.innerHTML = `
+      <span class="card-number">${card.num}</span>
+      <span class="card-emoji">${card.emoji}</span>
+      <div class="card-tag">${card.tag}</div>
+      <h3 class="card-heading">${card.heading}</h3>
+      <div class="card-divider"></div>
+      <p class="card-text">${card.text}</p>
+      <p class="card-signature">${card.sig}</p>
+    `;
+    el.addEventListener('click', () => launchConfetti());
+    grid.appendChild(el);
+  });
+}
+
+// ===== MUSIC =====
+let isPlaying = false;
+let progress = 0;
+let musicInterval;
+const notes = ['C4','E4','G4','A4','B4','C5','E5','G5'];
+
+function toggleMusic(){
+  isPlaying = !isPlaying;
+  const btn = document.getElementById('playBtn');
+  const art = document.getElementById('musicArt');
+  if(isPlaying){
+    btn.textContent = '⏸';
+    art.classList.add('playing');
+    startMusicProgress();
+    playBirthdaySong();
+  } else {
+    btn.textContent = '▶';
+    art.classList.remove('playing');
+    clearInterval(musicInterval);
+    if(window.audioCtx) window.audioCtx.suspend();
+  }
+}
+
+function startMusicProgress(){
+  clearInterval(musicInterval);
+  musicInterval = setInterval(()=>{
+    progress = (progress + 0.5) % 100;
+    document.getElementById('musicBar').style.width = progress + '%';
+  }, 150);
+}
+
+function seekMusic(e){
+  const bar = e.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  progress = ((e.clientX - rect.left) / rect.width) * 100;
+  document.getElementById('musicBar').style.width = progress + '%';
+}
+function prevTrack(){ progress = 0; document.getElementById('musicBar').style.width='0%'; }
+function nextTrack(){ progress = 0; document.getElementById('musicBar').style.width='0%'; playBirthdaySong(); }
+
+function playBirthdaySong(){
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if(!window.audioCtx) window.audioCtx = new AudioContext();
+    const ctx = window.audioCtx;
+    if(ctx.state === 'suspended') ctx.resume();
+
+    const freqs = {
+      'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,
+      'A4':440.00,'B4':493.88,'C5':523.25,'D5':587.33,'E5':659.25,
+      'F5':698.46,'G5':783.99
+    };
+
+    const melody = [
+      ['C4',0.4],['C4',0.2],['D4',0.6],['C4',0.6],['F4',0.6],['E4',1.0],
+      ['C4',0.4],['C4',0.2],['D4',0.6],['C4',0.6],['G4',0.6],['F4',1.0],
+      ['C4',0.4],['C4',0.2],['C5',0.6],['A4',0.6],['F4',0.4],['E4',0.4],['D4',1.0],
+      ['B4',0.4],['B4',0.2],['A4',0.6],['F4',0.6],['G4',0.6],['F4',1.2]
+    ];
+
+    let time = ctx.currentTime + 0.1;
+    melody.forEach(([note, dur]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = freqs[note] || 440;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(0.25, time + 0.05);
+      gain.gain.linearRampToValueAtTime(0, time + dur - 0.05);
+      osc.start(time); osc.stop(time + dur);
+      time += dur;
+    });
+  } catch(e){ console.log('Audio not supported'); }
+}
+
+// ===== CONFETTI =====
+function launchConfetti(){
+  const colors = ['#FFD700','#FF6B9D','#CE93D8','#1ABC9C','#87CEEB','#FF8A80','#FFB74D'];
+  const emojis = ['🎉','🎊','✨','🌟','💫','🎀','💝'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const piece = document.createElement('div');
+      const isEmoji = Math.random() > 0.6;
+      if(isEmoji){
+        piece.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        piece.style.cssText = `position:fixed;pointer-events:none;font-size:${Math.random()*20+16}px;left:${Math.random()*100}vw;top:-50px;z-index:9999;animation:confetti-fall ${Math.random()*2+2}s ease-in forwards;`;
+      } else {
+        piece.className = 'confetti-piece';
+        piece.style.cssText = `left:${Math.random()*100}vw;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${Math.random()*12+6}px;height:${Math.random()*12+6}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation:confetti-fall ${Math.random()*2+2}s ease-in forwards;`;
+      }
+      document.body.appendChild(piece);
+      setTimeout(()=>piece.remove(), 4000);
+    }, i * 40);
+  }
+}
+</script>
+</body>
+</html>
